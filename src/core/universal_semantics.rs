@@ -21,7 +21,7 @@ pub struct IntentCalculusContext {
 }
 
 impl IntentCalculusContext {
-    pub fn verify_intent_safety(&self, term: &IntentTerm, confidence: f64) -> Result<(), String> {
+    pub fn verify_intent_safety(&self, _term: &IntentTerm, confidence: f64) -> Result<(), String> {
         if confidence < self.minimum_confidence {
             return Err("COMPILER AMBIGUITY ERROR: Confidence score below 98% threshold.".to_string());
         }

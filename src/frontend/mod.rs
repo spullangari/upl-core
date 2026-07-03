@@ -1,7 +1,7 @@
 // UPL Canonical Intent Grammar (CIG) Parser & Disambiguator v1.0
 // Formally compliant with production-grade safety & deterministic gating guidelines.
 
-use crate::core::universal_semantics::{IntentTerm, IntentVerb};
+// Unused imports cleared for clean compilation
 use serde::{Serialize, Deserialize};
 
 #[derive(Serialize, Deserialize, Debug, Clone)]

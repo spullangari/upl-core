@@ -1,38 +1,40 @@
-pub mod core;
+pub mod core {
+    pub mod universal_semantics;
+}
 pub mod frontend;
-pub mod backend;
+pub mod backend {
+    pub mod llvm_emitter;
+}
 pub mod runtime;
 
 use frontend::LinguisticDisambiguator;
-use backend::LlvmEmitter;
-use runtime::aetheris_auth::{AetherisToken, AetherisZkProof, TelemetryAnchor, GeolocationData, HardwareFingerprint, SecurityExecutionEnvironment};
+use backend::llvm_emitter::LlvmEmitter;
+use runtime::aetheris_auth::{AetherisToken, AetherisZkProof, GeolocationData, HardwareFingerprint, SecurityExecutionEnvironment};
 
 fn main() {
     println!("=======================================================");
     println!("   UPL END-TO-END COMPILER & TELEMETRY TRUST PIPELINE  ");
     println!("=======================================================");
 
-    // Initialize our multi-AI hardened layers
     let parser = LinguisticDisambiguator::new();
     let emitter = LlvmEmitter::new();
     let auth_runtime = SecurityExecutionEnvironment::new(true);
 
-    // Stage 1 & 2: Parse and Lower Language
     let input = "Please monitor network health if packet loss > 2.5%";
     let verified_cig = parser.parse_intent(input).unwrap();
     let generated_ir = emitter.emit_verified_ir(&verified_cig);
     
     println!("\n[System Code Gen Output Preview]:\n{}", generated_ir);
 
-    // Mock telemetry extraction payload mirroring your uploaded browser index JSON schema
+    // Mapped via ipify channel lookup schema from the browser app
     let browser_token = AetherisToken {
         did_id: "did:aetheris:z6MkpTHR8V5X9v...".to_string(),
-        token_nonce: 101, // Securely ahead of system nonce (100)
-        telemetry_anchor: TelemetryAnchor {
+        token_nonce: 101,
+        telemetry_anchor: runtime::aetheris_auth::TelemetryAnchor {
             timestamp: "2026-07-03T21:14:14Z".to_string(),
-            network_public_ip: "192.168.1.45".to_string(), // Mapped via ipify channel lookup
+            network_public_ip: "192.168.1.45".to_string(),
             geolocation: GeolocationData {
-                latitude: Some(30.5050), // Austin/Leander node footprint
+                latitude: Some(30.5050),
                 longitude: Some(-97.8200),
                 accuracy_meters: Some(15.0),
             },
@@ -46,7 +48,7 @@ fn main() {
         zk_proof: AetherisZkProof {
             circuit_identifier: "human_presence_telemetry_v2".to_string(),
             public_inputs: vec!["anchor_hash_0x8f3c".to_string()],
-            proof_coefficients: vec![0x1d, 0x4f, 0xff, 0x2a], // Structural cryptographic signature
+            proof_coefficients: vec![0x1d, 0x4f, 0xff, 0x2a],
         },
         target_capability_mask: 1002,
     };
